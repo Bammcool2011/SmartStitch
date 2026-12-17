@@ -234,7 +234,7 @@ SmartStitch-Forked/
 │   │   ├── models/            # AppSettings, AppProfiles, WorkDirectory
 │   │   ├── services/          # DirectoryExplorer, ImageHandler, ImageManipulator,
 │   │   │                      # SettingsHandler, GlobalLogger, PostProcessRunner
-│   │   └── utils/             # Constants/enums, errors, helper functions
+│   │   └── utils/             # Constants/enums, errors
 │   └── gui/                   # controller.py, layout.ui, stylesheet.py, icon_data.py, process.py, assets/
 ├── assets/                    # Logo files (ico / png)
 ├── packaging/                 # PyInstaller specs (`uv run pyinstaller packaging/SmartStitch.spec`)

@@ -82,6 +82,25 @@ class DirectoryExplorerTest(unittest.TestCase):
             [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
         )
 
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_junction_loop_in_input_does_not_duplicate_directories(self):
+        import _winapi
+
+        _winapi.CreateJunction(self.input, os.path.join(self.input, "loop"))
+        dirs = DirectoryExplorer().run(input=self.input)
+        self.assertEqual(
+            [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
+        )
+
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_junction_to_already_walked_subfolder_is_skipped(self):
+        import _winapi
+
+        chapter = os.path.join(self.input, "chapter 1")
+        _winapi.CreateJunction(chapter, os.path.join(self.input, "chapter 1 copy"))
+        dirs = DirectoryExplorer().run(input=self.input)
+        self.assertEqual([d.input_path for d in dirs], [chapter])
+
 
 if __name__ == "__main__":
     unittest.main()

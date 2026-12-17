@@ -50,17 +50,29 @@ class DirectoryExplorer:
     def explore_directories(self, main_directory: WorkDirectory) -> list[WorkDirectory]:
         """Gets all the possible working directories from main paths"""
         work_directories = []
+        seen_folders = {os.path.normcase(os.path.realpath(main_directory.input_path))}
+
+        def is_new_folder(path: str) -> bool:
+            real = os.path.normcase(os.path.realpath(path))
+            if real in seen_folders:
+                return False
+            seen_folders.add(real)
+            return True
+
         for dir_root, folders, files in os.walk(
             main_directory.input_path, topdown=True
         ):
             # The output tree may live inside the input tree (e.g. a re-run):
             # never treat stitched output files as raws.
+            # Also skip links/junctions that point at a folder already walked,
+            # so a junction loop can not make the scan recurse forever.
             folders[:] = [
                 folder
                 for folder in folders
                 if not _same_folder(
                     os.path.join(dir_root, folder), main_directory.output_path
                 )
+                and is_new_folder(os.path.join(dir_root, folder))
             ]
             img_files = []
             for file in files:

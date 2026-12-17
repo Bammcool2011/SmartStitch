@@ -1,1 +1,1 @@
-"""Shared constants, errors and helper functions."""
+"""Shared constants and errors."""
