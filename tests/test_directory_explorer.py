@@ -1,0 +1,41 @@
+import os
+import tempfile
+import unittest
+
+from PIL import Image
+
+from smartstitch.core.services import DirectoryExplorer
+
+
+class DirectoryExplorerTest(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = self._tmp.name
+        self.input = os.path.join(self.root, "raw")
+        os.makedirs(os.path.join(self.input, "chapter 1"))
+        Image.new("RGB", (10, 10)).save(os.path.join(self.input, "chapter 1", "01.png"))
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def test_output_argument_is_used(self):
+        out = os.path.join(self.root, "custom out")
+        main = DirectoryExplorer().get_main_directory(self.input, output=out)
+        self.assertEqual(main.output_path, out)
+
+    def test_empty_output_falls_back_to_default_suffix(self):
+        main = DirectoryExplorer().get_main_directory(self.input, output="")
+        self.assertEqual(main.output_path, self.input + " [stitched]")
+
+    def test_output_folder_inside_input_is_not_scanned_as_input(self):
+        out = os.path.join(self.input, "out")
+        os.makedirs(out)
+        Image.new("RGB", (10, 10)).save(os.path.join(out, "old.png"))
+        dirs = DirectoryExplorer().run(input=self.input, output=out)
+        self.assertEqual(
+            [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()

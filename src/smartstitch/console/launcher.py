@@ -56,14 +56,14 @@ def launch():
         dest='lossy_quality',
         type=int,
         default=100,
-        choices=range(0, 101),
+        choices=range(1, 101),
         metavar="[1-100]",
         help='[Advanced] Sets the quality of lossy file types like .jpg if used, Default=100 (100 percent)',
     )
     parser.add_argument(
         "-ip",
         dest='ignorable_pixels',
-        type=positive_int,
+        type=non_negative_int,
         default=5,
         help='[Advanced] Sets the value of Ignorable Border Pixels, Default=5 (5px)',
     )
@@ -72,7 +72,7 @@ def launch():
         dest='scan_line_step',
         type=int,
         default=5,
-        choices=range(1, 100),
+        choices=range(1, 101),
         metavar="[1-100]",
         help='[Advanced] Sets the value of Scan Line Step, Default=5 (5px)',
     )
@@ -85,4 +85,13 @@ def positive_int(value):
     ivalue = int(value)
     if ivalue <= 0:
         raise argparse.ArgumentTypeError("%s is an invalid positive int value" % value)
+    return ivalue
+
+
+def non_negative_int(value):
+    ivalue = int(value)
+    if ivalue < 0:
+        raise argparse.ArgumentTypeError(
+            "%s is an invalid non-negative int value" % value
+        )
     return ivalue

@@ -47,16 +47,3 @@ class ImageHandler:
             img_obj.close()
         workdirectory.output_files.append(img_file_name)
         return img_file_name
-
-    def save_all(
-        self,
-        workdirectory: WorkDirectory,
-        img_objs: list[pil.Image],
-        img_format: str = '.png',
-        quality=100,
-    ) -> WorkDirectory:
-        img_iteration = 1
-        for img in img_objs:
-            self.save(workdirectory, img, img_iteration, img_format, quality)
-            img_iteration += 1
-        return workdirectory

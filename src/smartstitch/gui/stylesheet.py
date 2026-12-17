@@ -1,4 +1,9 @@
+from pathlib import Path
+
+from PySide6.QtCore import QUrl
 from qdarktheme import load_stylesheet
+
+_CHECKBOX_ICON = Path(__file__).resolve().parent / "assets" / "CheckboxHighlight.svg"
 
 LIGHT_STYLE_SHEET = """
 QPushButton {
@@ -181,4 +186,8 @@ QAbstractItemView::indicator:checked {
 
 def load_styling():
     main_styles = load_stylesheet("light")
-    return main_styles + LIGHT_STYLE_SHEET
+    checkbox_url = QUrl.fromLocalFile(str(_CHECKBOX_ICON)).toString()
+    sheet = LIGHT_STYLE_SHEET.replace(
+        "url(./assets/CheckboxHighlight.svg)", f'url("{checkbox_url}")'
+    )
+    return main_styles + sheet

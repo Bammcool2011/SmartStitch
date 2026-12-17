@@ -16,6 +16,13 @@ additional_files = [
         "DATA",
     ),
     (
+        "smartstitch/gui/assets/CheckboxHighlight.svg",
+        os.path.join(
+            REPO_ROOT, "src", "smartstitch", "gui", "assets", "CheckboxHighlight.svg"
+        ),
+        "DATA",
+    ),
+    (
         "assets/SmartStitchLogo.ico",
         os.path.join(REPO_ROOT, "assets", "SmartStitchLogo.ico"),
         "DATA",

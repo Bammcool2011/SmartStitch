@@ -24,17 +24,27 @@ class DirectoryExplorer:
         if not input:
             raise DirectoryException("Missing Input Directory")
         input_path = os.path.abspath(input)
-        output_path = kwargs.get('output', input_path + OUTPUT_SUFFIX)
-        postprocess_path = kwargs.get('postprocess', input_path + POSTPROCESS_SUFFIX)
+        output_path = kwargs.get('output') or (input_path + OUTPUT_SUFFIX)
+        postprocess_path = kwargs.get('postprocess') or (
+            input_path + POSTPROCESS_SUFFIX
+        )
         return WorkDirectory(input_path, output_path, postprocess_path)
 
     @logFunc(inclass=True)
     def explore_directories(self, main_directory: WorkDirectory) -> list[WorkDirectory]:
         """Gets all the possible working directories from main paths"""
         work_directories = []
+        output_root = os.path.abspath(main_directory.output_path)
         for dir_root, folders, files in os.walk(
             main_directory.input_path, topdown=True
         ):
+            # The output tree may live inside the input tree (e.g. a re-run):
+            # never treat stitched output files as raws.
+            folders[:] = [
+                folder
+                for folder in folders
+                if os.path.abspath(os.path.join(dir_root, folder)) != output_root
+            ]
             img_files = []
             for file in files:
                 if file.lower().endswith(SUPPORTED_IMG_TYPES):

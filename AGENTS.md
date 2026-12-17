@@ -24,5 +24,6 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 
 - `uv sync` — create/refresh `.venv` from `pyproject.toml` + `uv.lock` (runtime + dev dependencies).
 - `uv run ruff check` / `uv run ruff format` (or `uv run python scripts/formatter.py`).
+- `uv run python -m unittest discover -s tests` — tests (`tests/`).
 - `uv run smartstitch ...` (console), `uv run smartstitch-gui` (desktop app).
 - `requires-python = ">=3.14"`; Python floor is pinned by latest Pillow/numpy/psd-tools and `pyqtdarktheme-fork` (<3.15 ceiling for now).

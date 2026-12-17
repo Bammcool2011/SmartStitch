@@ -235,10 +235,11 @@ SmartStitch-Forked/
 │   │   ├── services/          # DirectoryExplorer, ImageHandler, ImageManipulator,
 │   │   │                      # SettingsHandler, GlobalLogger, PostProcessRunner
 │   │   └── utils/             # Constants/enums, errors, helper functions
-│   └── gui/                   # controller.py, layout.ui, stylesheet.py, icon_data.py, process.py
+│   └── gui/                   # controller.py, layout.ui, stylesheet.py, icon_data.py, process.py, assets/
 ├── assets/                    # Logo files (ico / png)
 ├── packaging/                 # PyInstaller specs (`uv run pyinstaller packaging/SmartStitch.spec`)
 ├── scripts/                   # bootstrap.py (one-time environment setup), formatter.py (ruff)
+├── tests/                     # unittest suite (`uv run python -m unittest discover -s tests`)
 ├── docs/agents/               # Agent workflow docs (issue tracker, triage labels, domain docs)
 ├── docs/adr/                  # Architecture decisions
 ├── pyproject.toml / uv.lock   # Project metadata, dependencies (`uv sync`), entry points
