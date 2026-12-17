@@ -60,6 +60,28 @@ class DirectoryExplorerTest(unittest.TestCase):
             [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
         )
 
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_output_junction_to_input_is_rejected(self):
+        import _winapi
+
+        link = os.path.join(self.root, "link to raw")
+        _winapi.CreateJunction(self.input, link)
+        with self.assertRaises(DirectoryException):
+            DirectoryExplorer().get_main_directory(self.input, output=link)
+
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_junction_to_output_inside_input_is_not_scanned(self):
+        import _winapi
+
+        out = os.path.join(self.input, "out")
+        os.makedirs(out)
+        Image.new("RGB", (10, 10)).save(os.path.join(out, "old.png"))
+        _winapi.CreateJunction(out, os.path.join(self.input, "linked out"))
+        dirs = DirectoryExplorer().run(input=self.input, output=out)
+        self.assertEqual(
+            [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

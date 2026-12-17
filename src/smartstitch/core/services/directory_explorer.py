@@ -12,6 +12,18 @@ from smartstitch.core.utils.constants import (
 from smartstitch.core.utils.errors import DirectoryException
 
 
+def _same_folder(path_a: str, path_b: str) -> bool:
+    """True when both paths point at the same folder (links and case included)."""
+    try:
+        if os.path.exists(path_a) and os.path.exists(path_b):
+            return os.path.samefile(path_a, path_b)
+    except OSError:
+        pass
+    return os.path.normcase(os.path.realpath(path_a)) == os.path.normcase(
+        os.path.realpath(path_b)
+    )
+
+
 class DirectoryExplorer:
     def run(self, input, **kwargs):
         main_directory = self.get_main_directory(input, **kwargs)
@@ -28,9 +40,7 @@ class DirectoryExplorer:
         postprocess_path = kwargs.get('postprocess') or (
             input_path + POSTPROCESS_SUFFIX
         )
-        if os.path.normcase(os.path.abspath(output_path)) == os.path.normcase(
-            input_path
-        ):
+        if _same_folder(output_path, input_path):
             raise DirectoryException(
                 "Output folder can not be the same as the input folder"
             )
@@ -40,7 +50,6 @@ class DirectoryExplorer:
     def explore_directories(self, main_directory: WorkDirectory) -> list[WorkDirectory]:
         """Gets all the possible working directories from main paths"""
         work_directories = []
-        output_root = os.path.normcase(os.path.abspath(main_directory.output_path))
         for dir_root, folders, files in os.walk(
             main_directory.input_path, topdown=True
         ):
@@ -49,8 +58,9 @@ class DirectoryExplorer:
             folders[:] = [
                 folder
                 for folder in folders
-                if os.path.normcase(os.path.abspath(os.path.join(dir_root, folder)))
-                != output_root
+                if not _same_folder(
+                    os.path.join(dir_root, folder), main_directory.output_path
+                )
             ]
             img_files = []
             for file in files:

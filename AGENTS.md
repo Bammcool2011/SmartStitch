@@ -22,7 +22,7 @@ Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents
 
 ## Commands
 
-- `uv sync` — create/refresh `.venv` from `pyproject.toml` + `uv.lock` (runtime + dev dependencies).
+- `uv sync` — create/refresh `.venv` from `pyproject.toml` + `uv.lock` (runtime + dev dependencies). If `uv` is not on PATH (e.g. after `scripts/bootstrap.py` installed it with `pip --user`), use `python -m uv` in place of `uv` in every command.
 - `uv run ruff check` / `uv run ruff format` (or `uv run python scripts/formatter.py`).
 - `uv run python -m unittest discover -s tests` — tests (`tests/`).
 - `uv run smartstitch ...` (console), `uv run smartstitch-gui` (desktop app).
