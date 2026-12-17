@@ -101,6 +101,19 @@ class DirectoryExplorerTest(unittest.TestCase):
         dirs = DirectoryExplorer().run(input=self.input)
         self.assertEqual([d.input_path for d in dirs], [chapter])
 
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_junction_to_input_parent_does_not_scan_siblings(self):
+        import _winapi
+
+        sibling = os.path.join(self.root, "other series")
+        os.makedirs(sibling)
+        Image.new("RGB", (10, 10)).save(os.path.join(sibling, "01.png"))
+        _winapi.CreateJunction(self.root, os.path.join(self.input, "all"))
+        dirs = DirectoryExplorer().run(input=self.input)
+        self.assertEqual(
+            [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

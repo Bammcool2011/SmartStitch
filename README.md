@@ -65,7 +65,7 @@ The smart part of the name comes from the fact that it uses some simple pixel ca
 2. Unzip the file to a suitable place on your device.
 3. Install python edition suitable for your machine. (Python 3.14+ is required)
 4. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py``` (this installs [uv](https://docs.astral.sh/uv/) if needed and syncs the dependencies into a `.venv`; if the `uv` command is not recognised afterwards, use `python -m uv` in place of `uv` in every command below)
-5. Run the ```SmartStitchGUI.py``` either by double clicking it or using the terminal: ```python -m uv run smartstitch-gui``` (equivalent: ```uv run smartstitch-gui``` when `uv` is on PATH, or ```python SmartStitchGUI.py``` from an activated `.venv`)
+5. Run the GUI from a terminal with ```python -m uv run smartstitch-gui``` (equivalent: ```uv run smartstitch-gui``` when `uv` is on PATH, or ```python SmartStitchGUI.py``` from an activated `.venv`; double-clicking the script uses the system Python, which does not have the dependencies)
 6. Now the application will launch, and you can proceed to the Quick get started steps.
 
 Keep in mind that this setup is only needed once, after running the bootstrap script, you can just launch ```python -m uv run smartstitch-gui``` directly every time

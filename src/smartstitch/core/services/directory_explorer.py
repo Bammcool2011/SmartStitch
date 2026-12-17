@@ -50,7 +50,16 @@ class DirectoryExplorer:
     def explore_directories(self, main_directory: WorkDirectory) -> list[WorkDirectory]:
         """Gets all the possible working directories from main paths"""
         work_directories = []
-        seen_folders = {os.path.normcase(os.path.realpath(main_directory.input_path))}
+        seen_folders = set()
+        folder = main_directory.input_path
+        while True:
+            # Seed with the input and its ancestors, so a junction pointing at
+            # any of them is pruned instead of walking folders outside the input.
+            seen_folders.add(os.path.normcase(os.path.realpath(folder)))
+            parent = os.path.dirname(folder)
+            if parent == folder:
+                break
+            folder = parent
 
         def is_new_folder(path: str) -> bool:
             real = os.path.normcase(os.path.realpath(path))
