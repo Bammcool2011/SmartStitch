@@ -55,13 +55,13 @@ class SettingsHandler:
 
     def get_current_profile_name(self) -> int:
         index = self.current_profiles.current
-        if index > len(self.current_profiles.profiles):
+        if index >= len(self.current_profiles.profiles):
             raise ProfileException('Current profile not found')
         return self.current_profiles.profiles[index].get("profile_name")
 
     def set_current_profile_name(self, new_name):
         index = self.current_profiles.current
-        if index > len(self.current_profiles.profiles):
+        if index >= len(self.current_profiles.profiles):
             raise ProfileException('Current profile not found')
         self.current_profiles.profiles[index]["profile_name"] = new_name
         self.save_all(self.current_profiles)

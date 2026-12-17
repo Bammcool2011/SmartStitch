@@ -63,12 +63,12 @@ The smart part of the name comes from the fact that it uses some simple pixel ca
 ### How to launch the GUI Version (For Mac & Linux Users):
 1. Download the source code zip file of the latest release (Found in the releases section in this github)
 2. Unzip the file to a suitable place on your device.
-3. Install python edition suitable for your machine. (Python 3.10+ is required)
-4. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py```
-5. Run the ```SmartStitchGUI.py``` either by double clicking it or using the terminal: ```python SmartStitchGUI.py```
+3. Install python edition suitable for your machine. (Python 3.14+ is required)
+4. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py``` (this installs [uv](https://docs.astral.sh/uv/) if needed and syncs the dependencies into a `.venv`; if the `uv` command is not recognised afterwards, use `python -m uv` in place of `uv` in every command below)
+5. Run the GUI from a terminal with ```python -m uv run smartstitch-gui``` (equivalent: ```uv run smartstitch-gui``` when `uv` is on PATH, or ```python SmartStitchGUI.py``` from an activated `.venv`; double-clicking the script uses the system Python, which does not have the dependencies)
 6. Now the application will launch, and you can proceed to the Quick get started steps.
 
-Keep in mind that this setup is only needed once, after running the bootstrap script, you can just launch ```SmartStitchGUI.py``` directly every time
+Keep in mind that this setup is only needed once, after running the bootstrap script, you can just launch ```python -m uv run smartstitch-gui``` directly every time
 
 ## Reporting Bugs [New to 3.0+]:
 A very robust logging system has been implemented in the GUI version of SmartStitch for almost every interaction with the program, when an error occur the application will inform you about it, and leaves the details in a file called in the ```__logs__``` folder, There will be a file created for every day of usage. you can open an issue ticket here and attach the file, so it can be easily debugged and fixed.
@@ -168,8 +168,8 @@ Of course you can use whatever version of waifu2x or process that you want, this
 ## How to run the Console Version (For Windows, Mac, Linux Users)
 1. Download the source code zip file of the latest release (Found in the releases section in this github)
 2. Unzip the file to a suitable place on your device.
-3. Install python edition suitable for your machine. (Python 3.7 is recommended)
-4. Open a terminal and send the following command: pip install numpy pillow natsort psd-tools
+3. Install python edition suitable for your machine. (Python 3.14+ is required)
+4. Open a terminal and send the following command: pip install numpy pillow natsort psd-tools (or, from a clone of this repo, run ```scripts/bootstrap.py``` once and use ```python -m uv run smartstitch```)
 5. From the terminal, navigate to the directory where the source code was unzipped and run the command as per the usage details below
 
 ### Console Version Usage
@@ -208,14 +208,14 @@ python SmartStitchConsole.py -i "Review me" -sh 7500 -t ".png"
 ## How to build/compile your own GUI Version?
 
 ### How to compile GUI package (For Windows Users)
-1. Install python edition suitable for your machine. (Python 3.10+ is required)
+1. Install python edition suitable for your machine. (Python 3.14+ is required)
 2. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py```
-3. From the terminal, navigate to the directory where the source code was unzipped and run: ```pipenv run build```
+3. From the terminal, navigate to the directory where the source code was unzipped and run: ```python -m uv run pyinstaller packaging/SmartStitch.spec```
 
 ### How to compile GUI package (For Mac & Linux Users)
-1. Install python edition suitable for your machine. (Python 3.10+ is required)
+1. Install python edition suitable for your machine. (Python 3.14+ is required)
 2. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py```
-3. From the terminal, navigate to the directory where the source code was unzipped and run: ```pipenv run build-no-icon```
+3. From the terminal, navigate to the directory where the source code was unzipped and run: ```python -m uv run pyinstaller packaging/SmartStitchNoIcon.spec```
 
 - The output compiled application will not need python installed to run, but will only run on the platform it was built/compiled on.
 - Mac and Linux Compiling was not tested by me, so uh... good luck xD
@@ -234,15 +234,18 @@ SmartStitch-Forked/
 │   │   ├── models/            # AppSettings, AppProfiles, WorkDirectory
 │   │   ├── services/          # DirectoryExplorer, ImageHandler, ImageManipulator,
 │   │   │                      # SettingsHandler, GlobalLogger, PostProcessRunner
-│   │   └── utils/             # Constants/enums, errors, helper functions
-│   └── gui/                   # controller.py, layout.ui, stylesheet.py, icon_data.py, process.py
+│   │   └── utils/             # Constants/enums, errors
+│   └── gui/                   # controller.py, layout.ui, stylesheet.py, icon_data.py, process.py, assets/
 ├── assets/                    # Logo files (ico / png)
-├── packaging/                 # PyInstaller specs used by `pipenv run build` / `build-no-icon`
-├── scripts/                   # bootstrap.py (one-time environment setup), formatter.py
+├── packaging/                 # PyInstaller specs (`uv run pyinstaller packaging/SmartStitch.spec`)
+├── scripts/                   # bootstrap.py (one-time environment setup), formatter.py (ruff)
+├── tests/                     # unittest suite (`uv run python -m unittest discover -s tests`)
 ├── docs/agents/               # Agent workflow docs (issue tracker, triage labels, domain docs)
-├── Pipfile / Pipfile.lock     # Dependencies and task shortcuts (`pipenv run ...`)
-└── setup.cfg                  # isort / flake8 configuration
+├── docs/adr/                  # Architecture decisions
+├── pyproject.toml / uv.lock   # Project metadata, dependencies (`uv sync`), entry points
+└── ruff.toml                  # Lint + format configuration (`uv run ruff check`)
 ```
 
-When `src` is on `PYTHONPATH` (e.g. after `pip install -e .` or `pipenv run`), the app can also be
-started as modules: `python -m smartstitch.console ...` and `python -m smartstitch.gui`.
+`uv sync` installs the project in editable mode into `.venv` and creates the `smartstitch`
+(console) and `smartstitch-gui` (desktop) commands, so the app can also be started as modules:
+`uv run python -m smartstitch.console ...` and `uv run python -m smartstitch.gui`.

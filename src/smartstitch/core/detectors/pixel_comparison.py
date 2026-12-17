@@ -38,13 +38,12 @@ class PixelComparisonDetector:
                 row += split_height
                 move_up = True
                 continue
-            if row - slice_locations[-1] <= 0.4 * split_height:
+            if row - slice_locations[-1] <= max(0.4 * split_height, scan_step):
                 row = slice_locations[-1] + split_height
                 move_up = False
             if move_up:
                 row -= scan_step
                 continue
             row += scan_step
-        if slice_locations[-1] != last_row - 1:
-            slice_locations.append(last_row - 1)
+        slice_locations.append(last_row)
         return slice_locations

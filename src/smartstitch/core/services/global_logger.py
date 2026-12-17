@@ -25,11 +25,6 @@ class GlobalLogger:
         pil_logger.setLevel(logging.INFO)
 
     @classmethod
-    def log_warning(self, message, caller='GlobalLogger', *args, **kwargs):
-        log_msg = f'{caller}:{message}'
-        logging.warning(log_msg, *args, **kwargs)
-
-    @classmethod
     def log_debug(self, message, caller='GlobalLogger', *args, **kwargs):
         log = f'{caller}:{message}'
         logging.debug(log, *args, **kwargs)
@@ -56,7 +51,7 @@ def logFunc(func=None, inclass=False):
             logging.exception(
                 f"Exception raised in {func.__name__}. exception: {str(e)}"
             )
-            raise e
+            raise
 
     return wrapper
 

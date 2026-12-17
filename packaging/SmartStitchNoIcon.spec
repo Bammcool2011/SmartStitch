@@ -15,6 +15,13 @@ additional_files = [
         os.path.join(REPO_ROOT, "src", "smartstitch", "gui", "layout.ui"),
         "DATA",
     ),
+    (
+        "smartstitch/gui/assets/CheckboxHighlight.svg",
+        os.path.join(
+            REPO_ROOT, "src", "smartstitch", "gui", "assets", "CheckboxHighlight.svg"
+        ),
+        "DATA",
+    ),
 ]
 
 a = Analysis(

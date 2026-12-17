@@ -2,7 +2,12 @@ import gc
 from time import time
 
 from smartstitch.core.detectors import select_detector
-from smartstitch.core.services import DirectoryExplorer, ImageHandler, ImageManipulator, logFunc
+from smartstitch.core.services import (
+    DirectoryExplorer,
+    ImageHandler,
+    ImageManipulator,
+    logFunc,
+)
 from smartstitch.core.utils.constants import WIDTH_ENFORCEMENT
 
 

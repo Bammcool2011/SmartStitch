@@ -40,8 +40,8 @@ class PostProcessRunner:
             console_func(line)
         # for line in proc.stderr:
         #   print_func(line)
-        console_func("\nPost process finished successfully!\n")
         proc.stdout.close()
         return_code = proc.wait()
         if return_code:
             raise subprocess.CalledProcessError(return_code, command)
+        console_func("\nPost process finished successfully!\n")
