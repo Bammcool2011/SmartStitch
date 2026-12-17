@@ -51,15 +51,20 @@ class DirectoryExplorer:
         """Gets all the possible working directories from main paths"""
         work_directories = []
         seen_folders = set()
-        folder = main_directory.input_path
-        while True:
-            # Seed with the input and its ancestors, so a junction pointing at
-            # any of them is pruned instead of walking folders outside the input.
-            seen_folders.add(os.path.normcase(os.path.realpath(folder)))
-            parent = os.path.dirname(folder)
-            if parent == folder:
-                break
-            folder = parent
+        for root_path in (
+            main_directory.input_path,
+            os.path.realpath(main_directory.input_path),
+        ):
+            folder = root_path
+            while True:
+                # Seed with the input and its ancestors (both the typed path and
+                # the resolved path), so a junction to any of them is pruned
+                # instead of walking folders outside the input.
+                seen_folders.add(os.path.normcase(os.path.realpath(folder)))
+                parent = os.path.dirname(folder)
+                if parent == folder:
+                    break
+                folder = parent
 
         def is_new_folder(path: str) -> bool:
             real = os.path.normcase(os.path.realpath(path))
@@ -68,13 +73,25 @@ class DirectoryExplorer:
             seen_folders.add(real)
             return True
 
+        def is_link(path: str) -> bool:
+            parent_real = os.path.realpath(os.path.dirname(path))
+            expected = os.path.join(parent_real, os.path.basename(path))
+            return os.path.normcase(expected) != os.path.normcase(
+                os.path.realpath(path)
+            )
+
         for dir_root, folders, files in os.walk(
             main_directory.input_path, topdown=True
         ):
             # The output tree may live inside the input tree (e.g. a re-run):
             # never treat stitched output files as raws.
-            # Also skip links/junctions that point at a folder already walked,
-            # so a junction loop can not make the scan recurse forever.
+            # Also skip links/junctions that point at a folder already walked
+            # (or an ancestor of the input) and prefer real folders over links
+            # when both point at the same place, so the real folder keeps its
+            # name in the output tree.
+            folders[:] = sorted(
+                folders, key=lambda name: is_link(os.path.join(dir_root, name))
+            )
             folders[:] = [
                 folder
                 for folder in folders

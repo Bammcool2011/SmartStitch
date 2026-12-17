@@ -114,6 +114,35 @@ class DirectoryExplorerTest(unittest.TestCase):
             [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
         )
 
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_junction_to_real_parent_when_input_is_opened_through_junction(self):
+        import _winapi
+
+        real_raw = os.path.join(self.root, "real", "raw")
+        os.makedirs(os.path.join(real_raw, "chapter 1"))
+        Image.new("RGB", (10, 10)).save(os.path.join(real_raw, "chapter 1", "01.png"))
+        sibling = os.path.join(self.root, "real", "other series")
+        os.makedirs(sibling)
+        Image.new("RGB", (10, 10)).save(os.path.join(sibling, "01.png"))
+        _winapi.CreateJunction(
+            os.path.join(self.root, "real"), os.path.join(real_raw, "up")
+        )
+        link = os.path.join(self.root, "rawlink")
+        _winapi.CreateJunction(real_raw, link)
+        dirs = DirectoryExplorer().run(input=link)
+        self.assertEqual(
+            [d.input_path for d in dirs], [os.path.join(link, "chapter 1")]
+        )
+
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_alias_sorting_before_real_folder_keeps_real_folder(self):
+        import _winapi
+
+        chapter = os.path.join(self.input, "chapter 1")
+        _winapi.CreateJunction(chapter, os.path.join(self.input, "aa alias"))
+        dirs = DirectoryExplorer().run(input=self.input)
+        self.assertEqual([d.input_path for d in dirs], [chapter])
+
 
 if __name__ == "__main__":
     unittest.main()
