@@ -28,13 +28,19 @@ class DirectoryExplorer:
         postprocess_path = kwargs.get('postprocess') or (
             input_path + POSTPROCESS_SUFFIX
         )
+        if os.path.normcase(os.path.abspath(output_path)) == os.path.normcase(
+            input_path
+        ):
+            raise DirectoryException(
+                "Output folder can not be the same as the input folder"
+            )
         return WorkDirectory(input_path, output_path, postprocess_path)
 
     @logFunc(inclass=True)
     def explore_directories(self, main_directory: WorkDirectory) -> list[WorkDirectory]:
         """Gets all the possible working directories from main paths"""
         work_directories = []
-        output_root = os.path.abspath(main_directory.output_path)
+        output_root = os.path.normcase(os.path.abspath(main_directory.output_path))
         for dir_root, folders, files in os.walk(
             main_directory.input_path, topdown=True
         ):
@@ -43,7 +49,8 @@ class DirectoryExplorer:
             folders[:] = [
                 folder
                 for folder in folders
-                if os.path.abspath(os.path.join(dir_root, folder)) != output_root
+                if os.path.normcase(os.path.abspath(os.path.join(dir_root, folder)))
+                != output_root
             ]
             img_files = []
             for file in files:

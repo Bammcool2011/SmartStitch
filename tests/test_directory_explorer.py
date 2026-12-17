@@ -5,6 +5,7 @@ import unittest
 from PIL import Image
 
 from smartstitch.core.services import DirectoryExplorer
+from smartstitch.core.utils.errors import DirectoryException
 
 
 class DirectoryExplorerTest(unittest.TestCase):
@@ -32,6 +33,29 @@ class DirectoryExplorerTest(unittest.TestCase):
         os.makedirs(out)
         Image.new("RGB", (10, 10)).save(os.path.join(out, "old.png"))
         dirs = DirectoryExplorer().run(input=self.input, output=out)
+        self.assertEqual(
+            [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
+        )
+
+    def test_output_same_as_input_is_rejected(self):
+        explorer = DirectoryExplorer()
+        with self.assertRaises(DirectoryException):
+            explorer.get_main_directory(self.input, output=self.input)
+
+    @unittest.skipUnless(os.name == "nt", "case-insensitive paths are Windows-only")
+    def test_output_same_as_input_with_other_case_is_rejected(self):
+        explorer = DirectoryExplorer()
+        with self.assertRaises(DirectoryException):
+            explorer.get_main_directory(self.input, output=self.input.upper())
+
+    @unittest.skipUnless(os.name == "nt", "case-insensitive paths are Windows-only")
+    def test_output_inside_input_with_other_case_is_not_scanned(self):
+        out = os.path.join(self.input, "out")
+        os.makedirs(out)
+        Image.new("RGB", (10, 10)).save(os.path.join(out, "old.png"))
+        dirs = DirectoryExplorer().run(
+            input=self.input, output=os.path.join(self.input, "OUT")
+        )
         self.assertEqual(
             [d.input_path for d in dirs], [os.path.join(self.input, "chapter 1")]
         )

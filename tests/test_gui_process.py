@@ -44,6 +44,27 @@ class GuiStitchProcessOutputPathTest(unittest.TestCase):
         )
         self.assertEqual(os.listdir(self.input + " [stitched]"), ["01.png"])
 
+    def test_output_equal_to_input_is_rejected_without_touching_raws(self):
+        raws_before = {
+            name: open(os.path.join(self.input, name), "rb").read()
+            for name in os.listdir(self.input)
+        }
+        messages = []
+        with self.assertRaises(Exception) as caught:
+            GuiStitchProcess().run_with_error_msgs(
+                input_path=self.input,
+                output_path=self.input,
+                status_func=lambda _pct, msg: messages.append(msg),
+                console_func=lambda *_: None,
+            )
+        self.assertIn("can not be the same", str(caught.exception))
+        self.assertTrue(any("Idle - " in m for m in messages))
+        raws_after = {
+            name: open(os.path.join(self.input, name), "rb").read()
+            for name in os.listdir(self.input)
+        }
+        self.assertEqual(raws_after, raws_before)
+
 
 if __name__ == "__main__":
     unittest.main()
