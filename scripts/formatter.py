@@ -1,6 +1,7 @@
-"""Run the project's formatters and linter (black, isort, flake8)."""
+"""Run ruff lint autofixes and formatting across the repository."""
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -8,15 +9,18 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def run(*args):
-    subprocess.call([sys.executable, "-m", *args])
+def ruff_command() -> list[str]:
+    exe = shutil.which("ruff")
+    if exe:
+        return [exe]
+    return [sys.executable, "-m", "ruff"]
 
 
 def main():
     os.chdir(REPO_ROOT)
-    run("black", ".", "--skip-string-normalization")
-    run("isort", ".")
-    run("flake8")
+    ruff = ruff_command()
+    subprocess.call([*ruff, "check", "--fix"])
+    subprocess.call([*ruff, "format"])
 
 
 if __name__ == "__main__":

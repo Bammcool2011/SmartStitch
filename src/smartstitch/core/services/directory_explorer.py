@@ -4,7 +4,11 @@ from natsort import natsorted
 
 from smartstitch.core.models import WorkDirectory
 from smartstitch.core.services.global_logger import logFunc
-from smartstitch.core.utils.constants import OUTPUT_SUFFIX, POSTPROCESS_SUFFIX, SUPPORTED_IMG_TYPES
+from smartstitch.core.utils.constants import (
+    OUTPUT_SUFFIX,
+    POSTPROCESS_SUFFIX,
+    SUPPORTED_IMG_TYPES,
+)
 from smartstitch.core.utils.errors import DirectoryException
 
 
@@ -28,7 +32,7 @@ class DirectoryExplorer:
     def explore_directories(self, main_directory: WorkDirectory) -> list[WorkDirectory]:
         """Gets all the possible working directories from main paths"""
         work_directories = []
-        for (dir_root, folders, files) in os.walk(
+        for dir_root, folders, files in os.walk(
             main_directory.input_path, topdown=True
         ):
             img_files = []

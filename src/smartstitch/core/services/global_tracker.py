@@ -1,5 +1,9 @@
-from smartstitch.core.utils.funcs import get_classname_stack, get_funcname_stack, print_tracking
 from smartstitch.core.services.global_logger import logFunc
+from smartstitch.core.utils.funcs import (
+    get_classname_stack,
+    get_funcname_stack,
+    print_tracking,
+)
 
 
 # Main GlobalTracker Class

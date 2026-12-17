@@ -118,7 +118,7 @@ def input_field_changed():
         MainWindow.outputField.setText(input_path + OUTPUT_SUFFIX)
     else:
         MainWindow.outputField.setText("")
-    if (os.path.exists(input_path)):
+    if os.path.exists(input_path):
         settings.save("last_browse_location", input_path)
 
 
@@ -259,6 +259,7 @@ def postprocess_args_changed():
 def update_process_progress(percentage: int, message: str):
     MainWindow.statusField.setText(message)
     MainWindow.statusProgressBar.setValue(percentage)
+
 
 def update_postprocess_console(message: str):
     MainWindow.processConsoleField.append(message)

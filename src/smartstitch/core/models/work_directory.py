@@ -10,12 +10,12 @@ class WorkDirectory:
 
     # This dictates how it will look in the log file.
     def __repr__(self):
-        stringRep = "\'input_path=" + str(self.input_path)
+        stringRep = "'input_path=" + str(self.input_path)
         if self.input_files:
             stringRep += ", input_files:" + str(len(self.input_files))
         stringRep += ", output_path:" + str(self.output_path)
         if self.output_files:
             stringRep += ", output_files:" + str(len(self.output_files))
         stringRep += ", postprocess_path=" + str(self.postprocess_path)
-        stringRep += "\'"
+        stringRep += "'"
         return stringRep
