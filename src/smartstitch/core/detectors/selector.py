@@ -1,0 +1,17 @@
+from smartstitch.core.detectors.direct_slicing import DirectSlicingDetector
+from smartstitch.core.detectors.pixel_comparison import PixelComparisonDetector
+from smartstitch.core.services import logFunc
+from smartstitch.core.utils.constants import DETECTION_TYPE
+
+
+@logFunc()
+def select_detector(detection_type: str | DETECTION_TYPE):
+    if detection_type == "none" or detection_type == DETECTION_TYPE.NO_DETECTION.value:
+        return DirectSlicingDetector()
+    elif (
+        detection_type == "pixel"
+        or detection_type == DETECTION_TYPE.PIXEL_COMPARISON.value
+    ):
+        return PixelComparisonDetector()
+    else:
+        raise Exception("Invalid Detection Type")
