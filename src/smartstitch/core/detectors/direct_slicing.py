@@ -14,6 +14,5 @@ class DirectSlicingDetector:
         while row < last_row:
             slice_locations.append(row)
             row += split_height
-        if slice_locations[-1] != last_row:
-            slice_locations.append(last_row)
+        slice_locations.append(last_row)
         return slice_locations

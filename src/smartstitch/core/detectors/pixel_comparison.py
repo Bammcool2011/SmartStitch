@@ -45,6 +45,5 @@ class PixelComparisonDetector:
                 row -= scan_step
                 continue
             row += scan_step
-        if slice_locations[-1] != last_row:
-            slice_locations.append(last_row)
+        slice_locations.append(last_row)
         return slice_locations

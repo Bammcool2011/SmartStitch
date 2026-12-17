@@ -15,7 +15,7 @@ dependencies = [
     "pillow>=13.0",
     "numpy>=2.5",
     "psd-tools>=1.28",
-    "pyside6>=6.12",
+    "pyside6-essentials>=6.12",
     "pyqtdarktheme-fork>=2.3.6",
 ]
 
