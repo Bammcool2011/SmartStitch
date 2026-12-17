@@ -7,8 +7,8 @@ name = "pypi"
 format = "python -m scripts.formatter"
 console = "python -m SmartStitchConsole"
 gui = "python -m SmartStitchGUI"
-build="pyinstaller Build.spec"
-build-no-icon="pyinstaller BuildNoIcon.spec"
+build = "pyinstaller packaging/SmartStitch.spec"
+build-no-icon = "pyinstaller packaging/SmartStitchNoIcon.spec"
 
 [packages]
 natsort = "*"

@@ -64,11 +64,11 @@ The smart part of the name comes from the fact that it uses some simple pixel ca
 1. Download the source code zip file of the latest release (Found in the releases section in this github)
 2. Unzip the file to a suitable place on your device.
 3. Install python edition suitable for your machine. (Python 3.10+ is required)
-4. Run the ```setup.py``` either by double clicking it or using the terminal ```python setup.py```
+4. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py```
 5. Run the ```SmartStitchGUI.py``` either by double clicking it or using the terminal: ```python SmartStitchGUI.py```
-6. Now the application will launch, and you can proceed with the Quick get started steps.
+6. Now the application will launch, and you can proceed to the Quick get started steps.
 
-Keep in mind that this setup is only needed once, after running the setup.py, you can just launch ```SmartStitchGUI.py``` directly every time
+Keep in mind that this setup is only needed once, after running the bootstrap script, you can just launch ```SmartStitchGUI.py``` directly every time
 
 ## Reporting Bugs [New to 3.0+]:
 A very robust logging system has been implemented in the GUI version of SmartStitch for almost every interaction with the program, when an error occur the application will inform you about it, and leaves the details in a file called in the ```__logs__``` folder, There will be a file created for every day of usage. you can open an issue ticket here and attach the file, so it can be easily debugged and fixed.
@@ -169,7 +169,7 @@ Of course you can use whatever version of waifu2x or process that you want, this
 1. Download the source code zip file of the latest release (Found in the releases section in this github)
 2. Unzip the file to a suitable place on your device.
 3. Install python edition suitable for your machine. (Python 3.7 is recommended)
-4. Open a terminal and send the following command: pip install numpy pillow natsort
+4. Open a terminal and send the following command: pip install numpy pillow natsort psd-tools
 5. From the terminal, navigate to the directory where the source code was unzipped and run the command as per the usage details below
 
 ### Console Version Usage
@@ -209,13 +209,40 @@ python SmartStitchConsole.py -i "Review me" -sh 7500 -t ".png"
 
 ### How to compile GUI package (For Windows Users)
 1. Install python edition suitable for your machine. (Python 3.10+ is required)
-2. Run the ```setup.py``` either by double clicking it or using the terminal ```python setup.py```
+2. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py```
 3. From the terminal, navigate to the directory where the source code was unzipped and run: ```pipenv run build```
 
 ### How to compile GUI package (For Mac & Linux Users)
 1. Install python edition suitable for your machine. (Python 3.10+ is required)
-2. Run the ```setup.py``` either by double clicking it or using the terminal ```python setup.py```
+2. Run the ```scripts/bootstrap.py``` either by double clicking it or using the terminal ```python scripts/bootstrap.py```
 3. From the terminal, navigate to the directory where the source code was unzipped and run: ```pipenv run build-no-icon```
 
 - The output compiled application will not need python installed to run, but will only run on the platform it was built/compiled on.
 - Mac and Linux Compiling was not tested by me, so uh... good luck xD
+
+## Repository Structure
+
+```text
+SmartStitch-Forked/
+├── SmartStitchGUI.py          # GUI entry point (adds src/ to sys.path, then launches the app)
+├── SmartStitchConsole.py      # Console entry point
+├── src/smartstitch/
+│   ├── __init__.py            # Package metadata (__version__)
+│   ├── console/               # CLI: launcher.py (arguments) and process.py (ConsoleStitchProcess)
+│   ├── core/
+│   │   ├── detectors/         # PixelComparisonDetector, DirectSlicingDetector, select_detector
+│   │   ├── models/            # AppSettings, AppProfiles, WorkDirectory
+│   │   ├── services/          # DirectoryExplorer, ImageHandler, ImageManipulator,
+│   │   │                      # SettingsHandler, GlobalLogger, PostProcessRunner
+│   │   └── utils/             # Constants/enums, errors, helper functions
+│   └── gui/                   # controller.py, layout.ui, stylesheet.py, icon_data.py, process.py
+├── assets/                    # Logo files (ico / png)
+├── packaging/                 # PyInstaller specs used by `pipenv run build` / `build-no-icon`
+├── scripts/                   # bootstrap.py (one-time environment setup), formatter.py
+├── docs/agents/               # Agent workflow docs (issue tracker, triage labels, domain docs)
+├── Pipfile / Pipfile.lock     # Dependencies and task shortcuts (`pipenv run ...`)
+└── setup.cfg                  # isort / flake8 configuration
+```
+
+When `src` is on `PYTHONPATH` (e.g. after `pip install -e .` or `pipenv run`), the app can also be
+started as modules: `python -m smartstitch.console ...` and `python -m smartstitch.gui`.
