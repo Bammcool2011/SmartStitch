@@ -143,6 +143,33 @@ class DirectoryExplorerTest(unittest.TestCase):
         dirs = DirectoryExplorer().run(input=self.input)
         self.assertEqual([d.input_path for d in dirs], [chapter])
 
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_link_in_earlier_branch_does_not_shadow_real_folder(self):
+        import _winapi
+
+        nested = os.path.join(self.input, "z", "nested")
+        os.makedirs(nested)
+        Image.new("RGB", (10, 10)).save(os.path.join(nested, "01.png"))
+        deep = os.path.join(self.input, "a", "deep")
+        os.makedirs(deep)
+        _winapi.CreateJunction(nested, os.path.join(deep, "alias"))
+        dirs = DirectoryExplorer().run(input=self.input)
+        self.assertEqual(
+            {d.input_path for d in dirs},
+            {os.path.join(self.input, "chapter 1"), nested},
+        )
+
+    @unittest.skipUnless(os.name == "nt", "folder junctions are Windows-only")
+    def test_junction_to_external_folder_is_still_scanned(self):
+        import _winapi
+
+        external = os.path.join(self.root, "external series")
+        os.makedirs(external)
+        Image.new("RGB", (10, 10)).save(os.path.join(external, "01.png"))
+        _winapi.CreateJunction(external, os.path.join(self.input, "ext"))
+        dirs = DirectoryExplorer().run(input=self.input)
+        self.assertIn(os.path.join(self.input, "ext"), {d.input_path for d in dirs})
+
 
 if __name__ == "__main__":
     unittest.main()
